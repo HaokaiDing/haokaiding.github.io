@@ -260,7 +260,75 @@ const updateCopyrightYear = () => {
   }
 };
 
+const initAutoplayVideos = () => {
+  const videos = Array.from(document.querySelectorAll('video[data-autoplay]'));
+  if (videos.length === 0) return;
+
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const playVideo = video => {
+    const promise = video.play();
+    if (promise && typeof promise.catch === 'function') {
+      promise.catch(() => {});
+    }
+  };
+
+  videos.forEach(video => {
+    video.muted = true;
+    if (reduceMotion) video.setAttribute('data-user-paused', '');
+
+    const button = video.parentElement?.querySelector('.vid-toggle');
+    if (!button) return;
+
+    const syncButton = () => {
+      const paused = video.paused;
+      button.classList.toggle('is-paused', paused);
+      button.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
+    };
+
+    const togglePlayback = () => {
+      if (video.paused) {
+        video.removeAttribute('data-user-paused');
+        playVideo(video);
+      } else {
+        video.setAttribute('data-user-paused', '');
+        video.pause();
+      }
+    };
+
+    button.addEventListener('click', togglePlayback);
+    video.addEventListener('click', togglePlayback);
+
+    video.addEventListener('play', syncButton);
+    video.addEventListener('pause', syncButton);
+    syncButton();
+  });
+
+  if (!('IntersectionObserver' in window)) {
+    videos.forEach(video => {
+      if (!video.hasAttribute('data-user-paused')) playVideo(video);
+    });
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        const video = entry.target;
+        if (entry.isIntersecting) {
+          if (!video.hasAttribute('data-user-paused')) playVideo(video);
+        } else {
+          video.pause();
+        }
+      });
+    },
+    { rootMargin: '120px 0px' },
+  );
+
+  videos.forEach(video => observer.observe(video));
+};
+
 document.addEventListener('DOMContentLoaded', () => {
   updateLastUpdated();
   updateCopyrightYear();
+  initAutoplayVideos();
 });

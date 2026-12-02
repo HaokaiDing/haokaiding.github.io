@@ -734,6 +734,99 @@ p {
   height: auto;
 }
 
+.paper-frame.is-video {
+  position: relative;
+  padding: 0;
+  background: #0f141a;
+  aspect-ratio: 16 / 10;
+}
+
+.paper-frame.is-video .paper-preview {
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.vid-cap {
+  position: absolute;
+  bottom: 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: #ffffff;
+  background: rgba(18, 22, 27, 0.74);
+  pointer-events: none;
+}
+
+.vid-cap.left {
+  left: 8px;
+}
+
+.vid-cap.right {
+  left: calc(50% + 8px);
+}
+
+.vid-toggle {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(18, 22, 27, 0.72);
+  color: #ffffff;
+  cursor: pointer;
+  opacity: 0.88;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.vid-toggle:hover,
+.vid-toggle:focus-visible {
+  opacity: 1;
+  background: rgba(18, 22, 27, 0.9);
+}
+
+.vid-toggle svg {
+  width: 14px;
+  height: 14px;
+}
+
+.vid-toggle .icon-play {
+  display: none;
+}
+
+.vid-toggle.is-paused .icon-play {
+  display: block;
+}
+
+.vid-toggle.is-paused .icon-pause {
+  display: none;
+}
+
+.award-showcase {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(260px, 43%) minmax(0, 1fr);
+  gap: clamp(22px, 3vw, 36px);
+  align-items: start;
+  padding: 16px 0 24px;
+  margin-bottom: 18px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.award-credit {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+
 .paper-venue-tag {
   position: absolute;
   z-index: 1;
@@ -1022,7 +1115,7 @@ p {
 }
 
 .award-part {
-  display: inline-block;
+  display: inline;
 }
 
 .meta-badge {
@@ -1283,7 +1376,8 @@ body.dark-mode .paper-frame {
     width: 180px;
   }
 
-  .selected-list > .publication-item > .paper-showcase {
+  .selected-list > .publication-item > .paper-showcase,
+  .award-showcase {
     grid-template-columns: 1fr;
     gap: 16px;
     padding: 24px 0;

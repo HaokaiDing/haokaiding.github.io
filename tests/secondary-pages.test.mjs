@@ -48,8 +48,13 @@ assert.match(
 );
 assert.match(
   publicationsHtml,
-  /2025(?:–2026)? snapshot/i,
+  /2025(?:–202[67])? snapshot/i,
   'expected publications page to include a snapshot summary',
+);
+assert.match(
+  publicationsHtml,
+  /Calibrate Before Correcting: Test-Time Adaptation for Spatial-Spectral Fusion[\s\S]*AAAI 2027/,
+  'expected publications page to include the accepted AAAI 2027 paper',
 );
 assert.match(
   publicationsHtml,

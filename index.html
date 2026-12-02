@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=aesthetic-20261127" />
+  <link rel="stylesheet" href="styles.css?v=aesthetic-20261201-2" />
   <link rel="stylesheet" href="availability.css?v=clock-20260920" />
   <script type="application/ld+json">
   {
@@ -128,8 +128,11 @@
             <article class="paper-showcase" id="paper-dexduet-2026" aria-labelledby="paper-dexduet-2026-title">
               <figure class="paper-media">
               <span class="paper-venue-tag">arXiv 2026</span>
-              <div class="paper-frame">
-                <img class="paper-preview" src="assets/images/pubs/fig-dexduet-pipeline.webp?v=2" alt="DexDuet pipeline: factorized per-hand policy, interaction rewards, and assisted reference-state initialization" width="1400" height="658" loading="lazy" decoding="async">
+              <div class="paper-frame is-video">
+                <video class="paper-preview" data-autoplay muted loop playsinline preload="metadata" poster="assets/media/dexduet-reel.jpg" width="720" height="450" aria-label="DexDuet simulation clips showing bimanual dexterous manipulation across robot hands and Unitree G1">
+                  <source src="assets/media/dexduet-reel.mp4" type="video/mp4">
+                </video>
+                <button class="vid-toggle is-paused" type="button" aria-label="Play video"><svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
               </div>
               </figure>
               <div class="paper-copy">
@@ -191,8 +194,9 @@
       <section class="content-section" id="news">
         <h2>news</h2>
         <ul class="news-list">
+          <li class="news-item"><time class="news-date" datetime="2026-12">2026.12</time><span class="news-text">🎉 Our paper <a href="publications.html#paper-aaai-2027"><strong>Calibrate Before Correcting: Test-Time Adaptation for Spatial-Spectral Fusion</strong></a> was accepted to <strong>AAAI 2027</strong>.</span></li>
           <li class="news-item"><time class="news-date" datetime="2026-11">2026.11</time><span class="news-text">🎉 New preprint: <strong>DexDuet</strong> teaches two robot hands a skill from a single human demonstration while preserving the human's hand-object contacts. See the <a href="https://rcl-robotics.github.io/Dexduet.io/" target="_blank" rel="noopener noreferrer">project page</a> and <a href="https://arxiv.org/abs/2611.30495" target="_blank" rel="noopener noreferrer">arXiv</a>.</span></li>
-          <li class="news-item"><time class="news-date" datetime="2026-11">2026.11</time><span class="news-text">🎉 Our team won the <strong>Industry Innovation Award</strong> and <strong>2nd place in Track 2</strong> (Robotic Grounding) at the <a href="https://nvidia-isaac.github.io/video_to_data/v2d_challenge/" target="_blank" rel="noopener noreferrer">V2D Challenge</a>, held with the <a href="https://nvidia-isaac.github.io/video_to_data/v2d_corl_tutorial/" target="_blank" rel="noopener noreferrer">CoRL 2026 tutorial</a>.</span></li>
+          <li class="news-item"><time class="news-date" datetime="2026-11">2026.11</time><span class="news-text">🎉 Our <a href="#award-v2d-2026">team entry</a> won the <strong>Industry Innovation Award</strong> and <strong>2nd place in Track 2</strong> (Robotic Grounding) at the <a href="https://nvidia-isaac.github.io/video_to_data/v2d_challenge/" target="_blank" rel="noopener noreferrer">V2D Challenge</a>, held with the <a href="https://nvidia-isaac.github.io/video_to_data/v2d_corl_tutorial/" target="_blank" rel="noopener noreferrer">CoRL 2026 tutorial</a>.</span></li>
           <li class="news-item"><time class="news-date" datetime="2026-10">2026.10</time><span class="news-text">🎉 New preprint: <strong>ForkCast</strong> predicts counterfactual futures to guide recovery for vision-language-action policies, now on <a href="https://arxiv.org/abs/2610.18650" target="_blank" rel="noopener noreferrer">arXiv</a>.</span></li>
           <li class="news-item"><time class="news-date" datetime="2026-08">2026.08</time><span class="news-text">Moved to Abu Dhabi and joined <a href="https://mbzuai.ac.ae/" target="_blank" rel="noopener noreferrer">MBZUAI</a> as an M.Sc. student in Robotics.</span></li>
         </ul>
@@ -307,10 +311,33 @@
 
       <section class="content-section" id="awards">
         <h2>awards</h2>
+        <article class="paper-showcase award-showcase" id="award-v2d-2026" aria-labelledby="award-v2d-2026-title">
+          <figure class="paper-media">
+            <span class="paper-venue-tag">CoRL 2026 · 2nd Place &amp; Innovation</span>
+            <div class="paper-frame is-video">
+              <video class="paper-preview" data-autoplay muted loop playsinline preload="metadata" poster="assets/media/v2d-human-robot.jpg" width="960" height="600" aria-label="Left: human demonstration; right: our Unitree G1 with Dex3 hands reproducing the skill in simulation">
+                <source src="assets/media/v2d-human-robot.mp4" type="video/mp4">
+              </video>
+              <span class="vid-cap left">Human demo</span>
+              <span class="vid-cap right">Our robot policy</span>
+              <button class="vid-toggle is-paused" type="button" aria-label="Play video"><svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+            </div>
+          </figure>
+          <div class="paper-copy">
+            <h3 class="paper-title" id="award-v2d-2026-title">NVIDIA Video-to-Data (V2D) Challenge, CoRL 2026 Tutorial</h3>
+            <p class="paper-summary">Our team won <strong>2nd place in Track 2 (Robotic Grounding)</strong> and the <strong>Industry Innovation Award</strong>, grounding human–object interaction demonstrations into policies for a Unitree G1 humanoid with Dex3 hands. Built on <a href="#paper-dexduet-2026">DexDuet</a>.</p>
+            <div class="paper-links">
+              <a href="https://nvidia-isaac.github.io/video_to_data/v2d_challenge/" target="_blank" rel="noopener noreferrer">[challenge]</a>
+              <a href="https://arxiv.org/abs/2611.30495" target="_blank" rel="noopener noreferrer">[paper]</a>
+              <a href="https://rcl-robotics.github.io/Dexduet.io/" target="_blank" rel="noopener noreferrer">[project]</a>
+              <a href="https://github.com/RCL-Robotics/nv-v2d-challenge-rcl-group-solution" target="_blank" rel="noopener noreferrer">[code]</a>
+            </div>
+            <p class="award-credit">Task data: <a href="https://huggingface.co/datasets/nvidia/video_to_data_challenge" target="_blank" rel="noopener noreferrer">NVIDIA V2D Challenge dataset</a> (<a rel="license" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>), rendered in simulation rollout.</p>
+          </div>
+        </article>
         <div class="award-group">
           <h3>selected honors</h3>
           <ul class="award-list">
-            <li><span class="award-year">2026</span><span class="award-name"><a href="https://nvidia-isaac.github.io/video_to_data/v2d_challenge/" target="_blank" rel="noopener noreferrer"><span class="award-part">Industry Innovation Award &amp; 2nd Place (Track 2),</span> <span class="award-part">Video to Data (V2D) Challenge, CoRL 2026 Tutorial</span></a></span><span class="award-tag">international</span></li>
             <li><span class="award-year">2026</span><span class="award-name">Top 10 Outstanding Graduate, Shenzhen Technology University</span><span class="award-tag">university</span></li>
             <li><span class="award-year">2025</span><span class="award-name"><a href="https://www.moe.gov.cn/srcsite/A05/s7505/202512/t20251225_1424488.html" target="_blank" rel="noopener noreferrer">National Scholarship</a></span><span class="award-tag">national</span></li>
             <li><span class="award-year">2025</span><span class="award-name"><a href="https://sites.google.com/site/asmemrc/design-competition-showcase/2025-finalists#h.2oibi1g704mf" target="_blank" rel="noopener noreferrer"><span class="award-part">Undergraduate Champion,</span> <span class="award-part">ASME Student Mechanism &amp; Robot Design Competition</span></a></span><span class="award-tag">international</span></li>
@@ -368,7 +395,7 @@
 </svg></a>
         </div>
       </section>
-      <p class="footer-meta">© 2025–2026 Haokai Ding · Last updated <time id="lastUpdated" datetime="2026-11-27">2026-11-27</time></p>
+      <p class="footer-meta">© 2025–2026 Haokai Ding · Last updated <time id="lastUpdated" datetime="2026-12-01">2026-12-01</time></p>
       <p class="footer-credit">Inspired by the visual style of <a href="https://github.com/mrmierzejewski/hugo-theme-console/" target="_blank" rel="noopener noreferrer">hugo-theme-console</a>.</p>
     </footer>
   </div>
@@ -387,7 +414,7 @@
     </div>
   </div>
 
-  <script src="scripts.js?v=portrait-clock-20260920" defer></script>
+  <script src="scripts.js?v=20261201" defer></script>
   <script type="module" src="assets/js/visitor-map.js"></script>
   <script type="module" src="assets/js/availability-calendar.mjs?v=clock-20260920"></script>
 </body>
