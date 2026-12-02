@@ -845,6 +845,13 @@ p {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
+.paper-media:has(> .paper-frame.is-video) > .paper-venue-tag {
+  position: static;
+  display: inline-block;
+  margin: 0 0 8px 2px;
+  box-shadow: none;
+}
+
 .paper-copy {
   min-width: 0;
   align-self: center;
