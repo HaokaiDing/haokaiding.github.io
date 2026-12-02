@@ -736,20 +736,20 @@ p {
 
 .paper-frame.is-video {
   position: relative;
-  padding: 0;
-  background: #0f141a;
-  aspect-ratio: 16 / 10;
+  background: var(--surface);
 }
 
 .paper-frame.is-video .paper-preview {
-  height: 100%;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
+  border-radius: 6px;
+  background: #0f141a;
   cursor: pointer;
 }
 
 .vid-cap {
   position: absolute;
-  bottom: 8px;
+  bottom: 20px;
   font-size: 0.7rem;
   font-weight: 600;
   line-height: 1;
@@ -761,7 +761,7 @@ p {
 }
 
 .vid-cap.left {
-  left: 8px;
+  left: 20px;
 }
 
 .vid-cap.right {
@@ -770,8 +770,8 @@ p {
 
 .vid-toggle {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 26px;
+  right: 20px;
   width: 30px;
   height: 30px;
   display: inline-flex;
@@ -843,13 +843,6 @@ p {
   letter-spacing: 0.03em;
   white-space: nowrap;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-}
-
-.paper-media:has(> .paper-frame.is-video) > .paper-venue-tag {
-  position: static;
-  display: inline-block;
-  margin: 0 0 8px 2px;
-  box-shadow: none;
 }
 
 .paper-copy {
