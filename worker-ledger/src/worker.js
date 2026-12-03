@@ -116,7 +116,7 @@ function geminiRoutes(env, only) {
     if (!(key || '').trim()) return;
     base = (base || '').trim() || 'https://generativelanguage.googleapis.com';
     base = base.replace(/\/+$/, '').replace(/\/v1(beta)?$/, '');
-    routes.push({ name, key: key.trim(), url: `${base}/v1beta/models/${model || 'gemini-3.8-flash'}:generateContent` });
+    routes.push({ name, key: key.trim(), url: `${base}/v1beta/models/${model || 'gemini-3.5-flash'}:generateContent` });
   };
   add('main', env.GEMINI_KEY, env.GEMINI_BASE, env.GEMINI_MODEL);
   add('backup', env.GEMINI_BACKUP_KEY, env.GEMINI_BACKUP_BASE, env.GEMINI_BACKUP_MODEL || env.GEMINI_MODEL);
